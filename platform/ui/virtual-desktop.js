@@ -156,7 +156,7 @@ export function createVirtualDesktopController({ els, onOpenModule, onSelectModu
 
       <section class="desktop-app-window desktop-image-viewer-window" data-app-window="image-viewer" aria-label="사진 보기">
         <header><strong>사진 보기 - 그림.png</strong>${renderWindowControls("image-viewer", "app")}</header>
-        <div class="image-viewer-body"><img alt="저장한 그림" data-paint-preview /></div>
+        <div class="image-viewer-body"><img alt="저장한 그림" data-paint-preview src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /></div>
       </section>
 
       <section class="desktop-app-window desktop-calculator-window" data-app-window="calculator" aria-label="계산기">
