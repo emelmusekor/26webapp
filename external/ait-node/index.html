@@ -34,6 +34,12 @@
       cursor: crosshair;
     }
   </style>
+  <style>
+    /* 손가락으로도 노드를 옮기고 선을 잇기 */
+    main.bg-grid { touch-action: none; }
+    @media (max-width: 700px) { header { flex-wrap: wrap; gap: 8px; padding: 8px !important; } header h1 span { display: none; } aside.w-72 { width: 8.5rem !important; padding: 6px !important; } aside.w-72 button svg { display: none; } aside.w-72 .mt-auto { display: none; } }
+  </style>
+  <script>document.addEventListener('gotpointercapture', function (e) { if (e.pointerType !== 'mouse') e.target.releasePointerCapture(e.pointerId); }, true);</script>
 </head>
 <body class="bg-slate-900 text-slate-100 font-sans h-screen overflow-hidden flex flex-col no-select">
   <div id="root" class="h-full flex flex-col"></div>
@@ -437,9 +443,9 @@
             <main 
               ref={canvasRef}
               className="flex-1 bg-slate-900 bg-grid relative overflow-hidden"
-              onMouseMove={handleCanvasMouseMove}
-              onMouseUp={() => { handleCanvasMouseUp(); setConnectingPin(null); }}
-              onMouseLeave={() => { handleCanvasMouseUp(); setConnectingPin(null); }}
+              onPointerMove={handleCanvasMouseMove}
+              onPointerUp={() => { handleCanvasMouseUp(); setConnectingPin(null); }}
+              onPointerLeave={() => { handleCanvasMouseUp(); setConnectingPin(null); }}
             >
               
               {/* 노드 렌더링 */}
@@ -450,7 +456,7 @@
                 return (
                   <div 
                     key={node.id}
-                    className={`absolute w-[260px] rounded-xl border-2 shadow-2xl flex flex-col overflow-hidden transition-shadow select-none
+                    className={`absolute w-[260px] rounded-xl border-2 shadow-2xl flex flex-col transition-shadow select-none
                       ${styles.border} ${styles.bg} backdrop-blur-md
                       ${draggingNode === node.id ? 'shadow-[0_0_30px_rgba(255,255,255,0.2)] z-10' : 'z-0'}
                     `}
@@ -459,7 +465,7 @@
                     {/* 노드 헤더 */}
                     <div 
                       className={`${styles.header} px-3 py-2 flex items-center justify-between cursor-move`}
-                      onMouseDown={(e) => {
+                      onPointerDown={(e) => {
                         const rect = e.currentTarget.getBoundingClientRect();
                         const canvasRect = canvasRef.current.getBoundingClientRect();
                         setDragOffset({ x: e.clientX - canvasRect.left - node.x, y: e.clientY - canvasRect.top - node.y });
@@ -484,8 +490,8 @@
                               <div className="absolute -left-5 w-4 h-4 rounded-full bg-slate-700 border-2 border-slate-400">
                                 <div 
                                   className="pin-hitbox hover:bg-white/50"
-                                  onMouseDown={(e) => startWire(e, node.id, pin.id, 'input')}
-                                  onMouseUp={(e) => endWire(e, node.id, pin.id, 'input')}
+                                  onPointerDown={(e) => startWire(e, node.id, pin.id, 'input')}
+                                  onPointerUp={(e) => endWire(e, node.id, pin.id, 'input')}
                                 ></div>
                               </div>
                               <span className="ml-2">{pin.label}</span>
@@ -529,7 +535,7 @@
                           <input 
                             type="text" value={node.config.targetValue} onChange={(e) => updateConfig(node.id, 'targetValue', e.target.value)}
                             className="flex-1 bg-transparent border-b border-slate-600 text-xs text-white outline-none no-select"
-                            onMouseDown={e => e.stopPropagation()}
+                            onPointerDown={e => e.stopPropagation()}
                           />
                         </div>
                       )}
@@ -540,7 +546,7 @@
                           <input 
                             type="text" value={node.config.text} onChange={(e) => updateConfig(node.id, 'text', e.target.value)}
                             className="w-full bg-slate-900 border border-slate-600 rounded p-1.5 text-xs text-white focus:border-blue-500 outline-none no-select"
-                            onMouseDown={e => e.stopPropagation()}
+                            onPointerDown={e => e.stopPropagation()}
                           />
                         </div>
                       )}
@@ -558,18 +564,18 @@
                                 <span className="text-[10px] text-slate-400 block mb-1">가상 데이터 입력 스위치</span>
                                 <div className="flex space-x-1">
                                   <button 
-                                    onMouseDown={(e) => { e.stopPropagation(); setMockSignal('A'); }}
+                                    onPointerDown={(e) => { e.stopPropagation(); setMockSignal('A'); }}
                                     className={`text-[10px] px-3 py-1 rounded font-bold ${mockSignal === 'A' ? 'bg-emerald-500 text-slate-900' : 'bg-slate-700 text-white'}`}
                                   >패턴 A</button>
                                   <button 
-                                    onMouseDown={(e) => { e.stopPropagation(); setMockSignal('B'); }}
+                                    onPointerDown={(e) => { e.stopPropagation(); setMockSignal('B'); }}
                                     className={`text-[10px] px-3 py-1 rounded font-bold ${mockSignal === 'B' ? 'bg-purple-500 text-white' : 'bg-slate-700 text-white'}`}
                                   >패턴 B</button>
                                 </div>
                               </div>
 
                               <button 
-                                onMouseDown={(e) => { e.stopPropagation(); initMedia(); }}
+                                onPointerDown={(e) => { e.stopPropagation(); initMedia(); }}
                                 className="text-slate-400 underline text-[10px]"
                               >
                                 실제 카메라 재연결 시도
@@ -584,10 +590,10 @@
                          <div className="mt-2 bg-slate-900 border border-rose-500/50 rounded p-2 flex flex-col items-center justify-center text-center relative z-20">
                             <span className="text-rose-400 text-[10px] font-bold mb-2">마이크 권한 차단됨</span>
                             <div className="flex space-x-1 mb-2">
-                                <button onMouseDown={(e) => { e.stopPropagation(); setMockSignal('A'); }} className={`text-[10px] px-2 py-1 rounded ${mockSignal === 'A' ? 'bg-emerald-500 text-slate-900' : 'bg-slate-700 text-white'}`}>소리 A</button>
-                                <button onMouseDown={(e) => { e.stopPropagation(); setMockSignal('B'); }} className={`text-[10px] px-2 py-1 rounded ${mockSignal === 'B' ? 'bg-purple-500 text-white' : 'bg-slate-700 text-white'}`}>소리 B</button>
+                                <button onPointerDown={(e) => { e.stopPropagation(); setMockSignal('A'); }} className={`text-[10px] px-2 py-1 rounded ${mockSignal === 'A' ? 'bg-emerald-500 text-slate-900' : 'bg-slate-700 text-white'}`}>소리 A</button>
+                                <button onPointerDown={(e) => { e.stopPropagation(); setMockSignal('B'); }} className={`text-[10px] px-2 py-1 rounded ${mockSignal === 'B' ? 'bg-purple-500 text-white' : 'bg-slate-700 text-white'}`}>소리 B</button>
                             </div>
-                            <button onMouseDown={(e) => { e.stopPropagation(); initMedia(); }} className="text-slate-400 underline text-[10px]">재연결</button>
+                            <button onPointerDown={(e) => { e.stopPropagation(); initMedia(); }} className="text-slate-400 underline text-[10px]">재연결</button>
                          </div>
                       )}
 
@@ -600,8 +606,8 @@
                               <div className={`absolute -right-5 w-4 h-4 rounded-full border-2 bg-slate-700 border-slate-400`}>
                                 <div 
                                   className="pin-hitbox hover:bg-white/50"
-                                  onMouseDown={(e) => startWire(e, node.id, pin.id, 'output')}
-                                  onMouseUp={(e) => endWire(e, node.id, pin.id, 'output')}
+                                  onPointerDown={(e) => startWire(e, node.id, pin.id, 'output')}
+                                  onPointerUp={(e) => endWire(e, node.id, pin.id, 'output')}
                                 ></div>
                               </div>
                             </div>
