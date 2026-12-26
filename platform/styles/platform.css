@@ -14,7 +14,7 @@
 }
 
 .module-board {
-  min-width: 860px;
+  min-width: 0;
   display: grid;
   gap: 14px;
   padding: 14px;
@@ -50,7 +50,7 @@
 
 .module-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 12px;
   padding: 14px;
 }

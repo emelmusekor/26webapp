@@ -11,11 +11,11 @@ const CODING_PUZZLES = [
 
 const FLOW_SCENARIOS = [
   { title: "순서 만들기", nodes: ["시작", "앞으로 이동", "목표 확인"], required: ["시작", "앞으로 이동", "목표 확인"] },
-  { title: "반복으로 줄이기", nodes: ["시작", "반복 3번", "앞으로 이동", "목표 확인"], required: ["시작", "반복 3번", "목표 확인"] },
-  { title: "조건 확인", nodes: ["시작", "앞으로 이동", "장애물 확인", "목표 확인"], required: ["시작", "장애물 확인", "목표 확인"] },
+  { title: "반복으로 줄이기", nodes: ["시작", "반복 3번", "앞으로 이동", "목표 확인"], required: ["시작", "반복 3번", "목표 확인"], also: ["시작", "반복 3번", "앞으로 이동", "목표 확인"] },
+  { title: "조건 확인", nodes: ["시작", "앞으로 이동", "장애물 확인", "목표 확인"], required: ["시작", "장애물 확인", "목표 확인"], also: ["시작", "앞으로 이동", "장애물 확인", "목표 확인"] },
   { title: "오른쪽으로 돌기", nodes: ["시작", "앞으로 이동", "오른쪽 회전", "목표 확인"], required: ["시작", "앞으로 이동", "오른쪽 회전", "목표 확인"] },
   { title: "자료 읽고 출력", nodes: ["시작", "데이터 읽기", "조건: 크다", "출력하기"], required: ["시작", "데이터 읽기", "조건: 크다", "출력하기"] },
-  { title: "처음과 끝", nodes: ["시작", "반복 2번", "앞으로 이동", "끝"], required: ["시작", "반복 2번", "앞으로 이동", "끝"] },
+  { title: "처음과 끝", nodes: ["시작", "반복 2번", "앞으로 이동", "끝"], required: ["시작", "반복 2번", "앞으로 이동", "끝"], also: ["시작", "반복 2번", "끝"] },
 ];
 
 const BINARY_TARGETS = [1, 3, 5, 9, 10, 15];
@@ -275,7 +275,8 @@ export function renderFlowchartCode(canvas, ctx) {
     renderFlow();
   });
   board.querySelector(".flow-run").addEventListener("click", () => {
-    const ok = scenario.required.length === ctx.state.flowNodes.length && scenario.required.every((node, index) => node === ctx.state.flowNodes[index]);
+    const made = ctx.state.flowNodes.join("|");
+    const ok = [scenario.required, scenario.also].some((answer) => answer && answer.join("|") === made);
     if (ok) ctx.completeTask();
     else ctx.showWrong("필요한 블록과 순서를 같이 살펴보세요.");
   });

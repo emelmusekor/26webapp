@@ -1935,3 +1935,24 @@
     width: calc(100% - 24px);
   }
 }
+
+/* 자유 조작 체크리스트가 메모장의 저장 단추를 덮지 않게 */
+@media (min-width: 901px) {
+  .windows-os:has(.os-checklist) .notepad-window { left: 130px; width: calc(100% - 420px); }
+  .windows-os:has(.os-checklist) .explorer-window { left: 120px; width: calc(100% - 410px); }
+}
+@media (max-width: 900px) {
+  .windows-os:has(.os-checklist) .os-checklist { top: auto; bottom: 86px; right: 8px; width: min(220px, 58%); padding: 8px; }
+  .windows-os:has(.os-checklist) .os-checklist li { min-height: 24px; font-size: 12px; }
+  .windows-os:has(.os-checklist) :is(.notepad-window, .explorer-window) { height: 250px; }
+}
+
+/* 파일 분류: 좁은 창에서도 파일과 폴더가 겹치지 않게 두 줄로 */
+.explorer-file-area:has(.sort-file) :is(.sort-file, .folder-drop) { width: min(118px, 28%); min-height: 80px; right: auto; }
+.explorer-file-area:has(.sort-file) .sort-file { top: 64px; }
+.explorer-file-area:has(.sort-file) .sort-file.dropped { z-index: 2; }
+.explorer-file-area:has(.sort-file) .folder-drop { top: 164px; }
+.explorer-file-area .document-file, .explorer-file-area:has(.sort-file) .homework-folder { left: 4%; }
+.explorer-file-area .photo-file, .explorer-file-area:has(.sort-file) .photo-folder { left: 36%; }
+.explorer-file-area .tmp-sort-file, .explorer-file-area:has(.sort-file) .explorer-trash-folder { left: 68%; }
+.windows-os:has(.os-checklist) .temp-file { z-index: 20; }

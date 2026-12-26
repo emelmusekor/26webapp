@@ -1,3 +1,3 @@
-import { bootPlatform } from "./platform/main.js?v=20261226";
+import { bootPlatform } from "./platform/main.js?v=20261227";
 
 bootPlatform();

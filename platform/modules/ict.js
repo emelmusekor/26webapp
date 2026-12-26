@@ -28,6 +28,7 @@ function renderPointerTask(canvas, ctx) {
     [48, 68], [24, 78], [82, 76], [58, 38], [36, 44],
   ];
   let targetIndex = 0;
+  let lastHit = 0;
   const panel = createEl("div", "control-desktop");
   panel.innerHTML = `
     <div class="control-window">
@@ -49,7 +50,8 @@ function renderPointerTask(canvas, ctx) {
     ctx.updateProgress(targetIndex / points.length);
   };
   const hitTarget = () => {
-    if (ctx.state.taskLocked) return;
+    if (ctx.state.taskLocked || Date.now() - lastHit < 350) return;
+    lastHit = Date.now();
     target.classList.add("target-hit");
     window.setTimeout(() => target.classList.remove("target-hit"), 160);
     targetIndex += 1;
@@ -136,7 +138,7 @@ function renderDialogClickTask(canvas, ctx) {
     </div>
   `;
   panel.querySelector(".secondary-button").addEventListener("click", () => ctx.showWrong("'확인' 버튼을 찾아 다시 눌러보세요."));
-  panel.querySelector(".primary-button").addEventListener("click", () => ctx.completeTask("이번에는 파일을 폴더로 옮겨봅니다."));
+  panel.querySelector(".primary-button").addEventListener("click", () => ctx.completeTask("이번에는 아이콘을 두 번 눌러 문서를 엽니다."));
   canvas.append(panel);
 }
 
@@ -180,7 +182,7 @@ function renderFileDragTask(canvas, ctx) {
     area,
     panel.querySelector(".file-card"),
     panel.querySelector(".folder-drop"),
-    () => ctx.completeTask("이번에는 긴 화면에서 필요한 항목을 찾아봅니다."),
+    () => ctx.completeTask("이번에는 파일을 휴지통에 버려봅니다."),
     () => ctx.showWrong("파일의 가운데가 폴더 안에 들어가도록 놓아보세요."),
   );
   canvas.append(panel);
@@ -329,6 +331,16 @@ function renderShortcutSaveTask(canvas, ctx) {
       ctx.completeTask("마지막으로 키보드 이동을 연습합니다.");
     }
   });
+  if (window.matchMedia("(pointer: coarse)").matches) {
+    const touchSave = createEl("button", "secondary-button", "키보드가 없으면 눌러서 저장");
+    touchSave.type = "button";
+    touchSave.addEventListener("click", () => {
+      status.textContent = "저장되었습니다.";
+      board.classList.add("saved");
+      ctx.completeTask("마지막으로 키보드 이동을 연습합니다.");
+    });
+    board.append(touchSave);
+  }
   canvas.append(board);
   editor.focus();
 }
@@ -798,6 +810,7 @@ function wireWindowDrag(container, windowNode) {
   let drag = null;
 
   header.addEventListener("pointerdown", (event) => {
+    if (event.target.closest("button")) return; // 저장 단추 누르기를 창 끌기가 가로채지 않게
     const rect = windowNode.getBoundingClientRect();
     drag = { x: event.clientX - rect.left, y: event.clientY - rect.top };
     header.setPointerCapture(event.pointerId);
