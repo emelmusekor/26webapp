@@ -1522,3 +1522,18 @@
     border-bottom: 1px solid #dbe5f2;
   }
 }
+
+/* 손가락으로 창 단추를 누르기 쉽게 */
+@media (pointer: coarse) {
+  .window-controls { gap: 10px; }
+  .window-control { width: 32px; height: 32px; min-height: 32px; }
+}
+
+/* 학습 미션용 주소 칸 모양이 바탕화면 창의 닫기 단추를 덮지 않게 */
+.desktop-preview .explorer-address {
+  position: static;
+}
+
+.dock-button.active span:last-child {
+  color: #1d4fb8;
+}

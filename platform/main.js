@@ -4,7 +4,7 @@ import { createMissionRuntime } from "./runtime/mission-runtime.js";
 import { getPlatformElements } from "./ui/elements.js";
 import { createModuleMapController } from "./ui/module-map.js";
 import { renderBadges, renderTeacherBoard, updateStatus } from "./ui/progress-panels.js";
-import { createVirtualDesktopController } from "./ui/virtual-desktop.js?v=20260603-os6";
+import { createVirtualDesktopController } from "./ui/virtual-desktop.js?v=20261226";
 import { openView } from "./ui/views.js";
 
 export function bootPlatform() {

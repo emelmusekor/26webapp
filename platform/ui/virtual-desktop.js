@@ -215,11 +215,17 @@ export function createVirtualDesktopController({ els, onOpenModule, onSelectModu
 
     els.virtualDesktop.querySelectorAll("[data-open-system='explorer']").forEach((button) => {
       button.addEventListener("dblclick", () => openExplorer("all"));
-      button.addEventListener("click", () => selectDesktopIcon(button, "내 컴퓨터"));
+      button.addEventListener("click", (event) => {
+        selectDesktopIcon(button, "내 컴퓨터");
+        if (opensOnce(event)) openExplorer("all");
+      });
     });
 
     els.virtualDesktop.querySelectorAll("[data-open-area]").forEach((button) => {
-      button.addEventListener("click", () => selectDesktopIcon(button, `${AREA_FOLDER_LABEL[button.dataset.openArea]} 폴더`));
+      button.addEventListener("click", (event) => {
+        selectDesktopIcon(button, `${AREA_FOLDER_LABEL[button.dataset.openArea]} 폴더`);
+        if (opensOnce(event)) openExplorer(button.dataset.openArea);
+      });
       button.addEventListener("dblclick", () => openExplorer(button.dataset.openArea));
     });
 
@@ -316,7 +322,10 @@ export function createVirtualDesktopController({ els, onOpenModule, onSelectModu
 
     content.innerHTML = explorerArea === "all" ? renderRootFolders() : renderAreaModules(modules);
     content.querySelectorAll("[data-open-area-folder]").forEach((button) => button.addEventListener("dblclick", () => openExplorer(button.dataset.openAreaFolder)));
-    content.querySelectorAll("[data-open-area-folder]").forEach((button) => button.addEventListener("click", () => setExplorerStatus(`${AREA_FOLDER_LABEL[button.dataset.openAreaFolder]} 폴더`)));
+    content.querySelectorAll("[data-open-area-folder]").forEach((button) => button.addEventListener("click", (event) => {
+      if (opensOnce(event)) openExplorer(button.dataset.openAreaFolder);
+      else setExplorerStatus(`${AREA_FOLDER_LABEL[button.dataset.openAreaFolder]} 폴더`);
+    }));
     content.querySelectorAll("[data-explorer-area]").forEach((button) => button.addEventListener("dblclick", () => {
       explorerArea = button.dataset.explorerArea;
       renderExplorerContent(modules);
@@ -327,6 +336,9 @@ export function createVirtualDesktopController({ els, onOpenModule, onSelectModu
   function wireExplorerModuleActions(content) {
     content.querySelectorAll("[data-open-module]").forEach((button) => {
       button.addEventListener("click", () => selectModule(button.dataset.openModule));
+      button.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" && event.target === button) launchModuleFromExplorer(button.dataset.openModule);
+      });
       button.addEventListener("dblclick", () => launchModuleFromExplorer(button.dataset.openModule));
     });
     content.querySelectorAll("[data-launch-module]").forEach((button) => button.addEventListener("click", () => launchModuleFromExplorer(button.dataset.launchModule)));
@@ -410,6 +422,11 @@ export function createVirtualDesktopController({ els, onOpenModule, onSelectModu
     setExplorerStatus(label);
   }
 
+  // 손가락으로 누르거나 키보드로 고르면 한 번에 열림 (마우스는 두 번 누르기)
+  function opensOnce(event) {
+    return event.detail === 0 || window.matchMedia("(pointer: coarse)").matches;
+  }
+
   function setExplorerStatus(text) {
     const status = els.virtualDesktop.querySelector(".desktop-status");
     if (status) status.textContent = text;
@@ -424,7 +441,8 @@ export function createVirtualDesktopController({ els, onOpenModule, onSelectModu
     const trash = els.virtualDesktop.querySelector(".desktop-trash-drop");
 
     [doc, saved, paintFile, temp].forEach((file) => {
-      file?.addEventListener("click", () => {
+      file?.addEventListener("click", (event) => {
+        if (opensOnce(event)) openApp(file === paintFile ? "image-viewer" : file === temp ? null : "notepad");
         els.virtualDesktop.querySelectorAll(".desktop-file-icon").forEach((node) => node.classList.toggle("selected", node === file));
         status.textContent = `${file.textContent.trim()} 파일`;
       });
@@ -475,13 +493,9 @@ export function createVirtualDesktopController({ els, onOpenModule, onSelectModu
       const rect = item.getBoundingClientRect();
       const box = els.virtualDesktop.getBoundingClientRect();
       const computed = getComputedStyle(item);
-      item.style.position = "absolute";
-      item.style.left = `${rect.left - box.left}px`;
-      item.style.top = `${rect.top - box.top}px`;
-      item.style.right = "auto";
-      item.style.bottom = "auto";
-      item.style.zIndex = String(nextWindowZ());
       drag = {
+        originLeft: rect.left - box.left,
+        originTop: rect.top - box.top,
         x: clientX - rect.left,
         y: clientY - rect.top,
         startX: clientX,
@@ -493,12 +507,22 @@ export function createVirtualDesktopController({ els, onOpenModule, onSelectModu
 
     const moveDrag = (clientX, clientY) => {
       if (!drag) return;
+      // 실제로 끌기 시작할 때만 자리를 옮김 (누르기만 하면 다른 아이콘이 밀려 겹치지 않게)
+      if (!drag.moved) {
+        if (Math.abs(clientX - drag.startX) + Math.abs(clientY - drag.startY) <= 4) return;
+        item.style.position = "absolute";
+        item.style.left = `${drag.originLeft}px`;
+        item.style.top = `${drag.originTop}px`;
+        item.style.right = "auto";
+        item.style.bottom = "auto";
+        item.style.zIndex = String(nextWindowZ());
+      }
       const box = els.virtualDesktop.getBoundingClientRect();
       const left = Math.max(6, Math.min(box.width - item.offsetWidth - 6, clientX - box.left - drag.x));
       const top = Math.max(6, Math.min(box.height - item.offsetHeight - 66, clientY - box.top - drag.y));
       item.style.left = `${left}px`;
       item.style.top = `${top}px`;
-      drag.moved = Math.abs(clientX - drag.startX) + Math.abs(clientY - drag.startY) > 4;
+      drag.moved = true;
       item.classList.toggle("dragging", drag.moved);
       options.dropTarget?.classList.toggle("drop-hover", isInsideDrop(item, options.dropTarget));
     };

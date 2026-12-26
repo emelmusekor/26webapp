@@ -40,7 +40,7 @@ export const AREAS = [
       {
         id: "ct-coding-puzzle",
         title: "코딩 퍼즐",
-        subtitle: "code.org 수준의 캐릭터 이동 퍼즐",
+        subtitle: "캐릭터를 움직이는 코딩 퍼즐",
         type: "codingPuzzle",
         status: "체험",
         skills: ["순차", "반복 전 단계", "명령 움직임"],
@@ -64,7 +64,7 @@ export const AREAS = [
       {
         id: "ct-interactive",
         title: "Interactive Challenge",
-        subtitle: "첨부된 인터랙티브 챌린지 모음 연결",
+        subtitle: "인공지능 문제 해결 활동 모음",
         type: "external",
         status: "연결",
         externalPath: "external/interactive-challenge/index.html",
@@ -90,7 +90,7 @@ export const AREAS = [
       {
         id: "ait-space",
         title: "우주 탐사대",
-        subtitle: "AI Studio 우주 탐험 활동 연결",
+        subtitle: "우주를 탐험하는 활동",
         type: "external",
         status: "체험",
         externalPath: "external/stem-ai-studio/apps/space-explorer.html",
@@ -115,7 +115,7 @@ export const AREAS = [
       {
         id: "stem-fintech",
         title: "핀테크 체험(네오뱅크)",
-        subtitle: "네오뱅크 방식의 어린이 금융 체험 자리",
+        subtitle: "네오뱅크 방식의 어린이 금융 체험",
         type: "fintech",
         status: "체험",
         skills: ["네오뱅크", "저축", "소비", "투자"],
@@ -130,20 +130,12 @@ export const AREAS = [
       },
       {
         id: "stem-ai-studio",
-        title: "AI Studio STEM 실험실",
-        subtitle: "가져온 AI Studio 활동을 STEM 실험 모음으로 열기",
+        title: "STEM 실험실",
+        subtitle: "STEM 실험 모음",
         type: "external",
         status: "체험",
         externalPath: "external/stem-ai-studio/index.html",
         skills: ["태양계", "데이터", "수학 게임", "반응 실험"],
-      },
-      {
-        id: "stem-motion",
-        title: "모션 코딩(최초 모션 코딩 프로그램들 디자인 바꿔서 넣기)",
-        subtitle: "기존 모션 코딩 프로그램을 통합 디자인으로 다시 붙일 자리",
-        type: "placeholder",
-        status: "자리",
-        skills: ["모션 코딩", "기존 프로그램 리디자인", "추후 연결"],
       },
     ],
   },
@@ -156,7 +148,7 @@ export const AREAS = [
       {
         id: "value-dilemma",
         title: "AI 성향 딜레마 랩",
-        subtitle: "가져온 AI 어린이 판사 활동으로 딜레마 판단을 체험",
+        subtitle: "AI 어린이 판사가 되어 딜레마를 판단합니다",
         type: "external",
         status: "체험",
         externalPath: "external/value-dilemma/ai-kids-judge.html",
@@ -165,7 +157,7 @@ export const AREAS = [
       {
         id: "value-gemini",
         title: "AI 가치 실습 링크",
-        subtitle: "Gemini 공유 활동으로 AI 가치 판단을 이어서 체험",
+        subtitle: "Gemini와 함께 AI 가치 판단을 이어서 합니다",
         type: "external",
         status: "연결",
         externalUrl: "https://gemini.google.com/share/37d553e44c14",
