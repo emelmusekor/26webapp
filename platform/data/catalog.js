@@ -67,7 +67,7 @@ export const AREAS = [
         subtitle: "인공지능 문제 해결 활동 모음",
         type: "external",
         status: "연결",
-        externalPath: "external/interactive-challenge/index.html",
+        externalPath: "https://emelmusekor.github.io/Interative_Challenge/index.html",
         skills: ["문제 해결", "컴퓨팅 사고", "챌린지"],
       },
     ],
