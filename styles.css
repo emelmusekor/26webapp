@@ -1,6 +1,6 @@
 @import "./platform/styles/base.css?v=20260603-os6";
 @import "./platform/styles/shell.css?v=20260603-os6";
-@import "./platform/styles/platform.css?v=20270103";
+@import "./platform/styles/platform.css?v=20270104";
 @import "./platform/styles/mission.css?v=20261227";
-@import "./platform/styles/modules.css?v=20270103";
-@import "./platform/styles/desktop.css?v=20270103";
+@import "./platform/styles/modules.css?v=20270104";
+@import "./platform/styles/desktop.css?v=20270104";

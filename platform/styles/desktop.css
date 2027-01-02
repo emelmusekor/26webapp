@@ -6,10 +6,8 @@
 .top-status > div.status-path { display: none; }
 .top-status .status-label { font-size: 13px; }
 .top-status strong { margin: 0; }
-.computer-mark, .dock .computer-mark { background: #334155; }
-.badge-mark, .dock .badge-mark { background: #e8a413; }
-.dock .map-mark { background: #1d8a8a; }
-.dock .teacher-mark { background: #5b55b8; }
+.computer-mark { background: #334155; }
+.badge-mark { background: #e8a413; }
 .dock-button { font-size: 13px; }
 
 .virtual-panel.active { min-height: 0; }
@@ -98,7 +96,6 @@
   .workspace { grid-template-rows: auto 1fr; align-content: start; }
   .dock { padding: 4px 10px; gap: 6px; }
   .dock-button { min-height: 48px; display: flex; flex: 1; justify-content: center; align-items: center; gap: 6px; }
-  .dock-mark { width: 18px; height: 18px; }
   .main-workspace { padding: 8px; }
   .desktop-preview,
   .virtual-panel .desktop-preview { height: calc(100vh - 130px); height: calc(100dvh - 130px); min-height: 640px; }
@@ -129,3 +126,11 @@
   .desktop-icon { min-height: 90px; }
   .windows-desktop-grid .app-icon { width: 46px; height: 46px; }
 }
+
+/* 왼쪽 단추도 모양으로 알아보게 */
+.dock .dock-mark { width: 34px; height: 34px; border-radius: 0; box-shadow: none; background: center / contain no-repeat; }
+.dock .dock-mark.computer-mark { background-color: transparent; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M3 7h42v28H3z' fill='%23334155'/%3E%3Cpath d='M7 11h34v20H7z' fill='%234aa8e0'/%3E%3Cpath d='M19 35h10l2 6H17z' fill='%2364748b'/%3E%3Cpath d='M12 41h24v4H12z' fill='%23334155'/%3E%3C/svg%3E"); }
+.dock .dock-mark.badge-mark { background-color: transparent; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M12 2h9l7 18h-9zM36 2h-9l-7 18h9z' fill='%23d64545'/%3E%3Ccircle cx='24' cy='31' r='15' fill='%23e8a413'/%3E%3Cpath d='M24 21l3 7h7l-5.5 4.5 2 7.5-6.5-4.5-6.5 4.5 2-7.5L14 28h7z' fill='%23fff'/%3E%3C/svg%3E"); }
+.dock .dock-mark.map-mark { background-color: transparent; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M3 10l13-5v33L3 43z' fill='%231d8a8a'/%3E%3Cpath d='M16 5l16 5v33l-16-5z' fill='%237cc4bd'/%3E%3Cpath d='M32 10l13-5v33l-13 5z' fill='%231d8a8a'/%3E%3Cpath d='M24 13a7 7 0 0 1 7 7c0 5-7 13-7 13s-7-8-7-13a7 7 0 0 1 7-7z' fill='%23d64545'/%3E%3Ccircle cx='24' cy='20' r='2.8' fill='%23fff'/%3E%3C/svg%3E"); }
+.dock .dock-mark.teacher-mark { background-color: transparent; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M17 5h29v27H17z' fill='%23334155'/%3E%3Cpath d='M23 13h17v3H23zm0 8h12v3H23z' fill='%23fff'/%3E%3Ccircle cx='12' cy='18' r='8' fill='%235b55b8'/%3E%3Cpath d='M1 46c0-11 5-17 11-17 4 0 6 1 8 3l10-7 3 4-10 9v8z' fill='%235b55b8'/%3E%3C/svg%3E"); }
+@media (max-width: 980px) { .dock .dock-mark { width: 26px; height: 26px; } }
