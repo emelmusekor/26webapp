@@ -48,12 +48,10 @@
       modules.css
   external/
     ait-node/
-    ai-paradigm-game/
     stem-ai-studio/
     value-dilemma/
-    legacy-sources/
   assets/
-    desktop-wallpaper.png
+    desktop-wallpaper-v2.png
                     # 가상 컴퓨터 바탕화면 이미지
   docs/
     source/
@@ -100,7 +98,6 @@ flowchart TD
 
 | 모듈 | 경로 | 방식 |
 | --- | --- | --- |
-| AI 패러다임 게임 | `external/ai-paradigm-game/index.html` | AIT 모듈에서 연결 |
 | 노드 기반 AI 흐름 실습 | `external/ait-node/index.html` | AIT 모듈에서 연결 |
 | 우주 탐사대 | `external/stem-ai-studio/apps/space-explorer.html` | AIT 모듈에서 연결 |
 | Interactive Challenge | `https://emelmusekor.github.io/Interative_Challenge/` | CT 모듈에서 연결 |
