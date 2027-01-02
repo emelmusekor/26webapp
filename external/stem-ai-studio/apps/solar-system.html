@@ -5,7 +5,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>태양계 시뮬레이터</title>
-    <script src="https://cdn.tailwindcss.com"></script>
   <script type="importmap">
 {
  "imports": {
@@ -17,6 +16,8 @@
  }
 }
 </script>
+  <style>body { word-break: keep-all; overflow-wrap: break-word; }</style>
+  <link rel="stylesheet" href="solar-system.tailwind.css">
 </head>
   <body>
     <div id="root"></div>
@@ -111,14 +112,14 @@ var Planet = ({ body, time }) => {
     width: `${body.radius * 2}px`,
     height: `${body.radius * 2}px`,
     backgroundColor: body.color,
-    transform: `translate(${x}px, ${y}px)`,
+    transform: `translate(${x}px, ${y}px) translate(-50%, -50%)`,
     boxShadow: `0 0 10px ${body.color}, 0 0 20px ${body.color}`
   };
   const ringStyle = {
     width: `${body.radius * 3.5}px`,
     height: `${body.radius * 3.5}px`,
     border: `2px solid ${body.color}55`,
-    transform: `translate(${x}px, ${y}px) rotate(45deg)`
+    transform: `translate(${x}px, ${y}px) translate(-50%, -50%) rotate(45deg)`
   };
   const orbitStyle = {
     width: `${body.orbitRadius * 2}px`,
@@ -177,8 +178,8 @@ var SolarSystem = () => {
       }
     };
   }, [isPaused, animate]);
-  return /* @__PURE__ */ jsxs("div", { className: "relative w-full h-full flex items-center justify-center scale-[0.3] md:scale-75 lg:scale-90 xl:scale-100", children: [
-    /* @__PURE__ */ jsxs("div", { className: "absolute", style: { width: 1200, height: 1200 }, children: [
+  return /* @__PURE__ */ jsxs(Fragment, { children: [
+    /* @__PURE__ */ jsx("div", { className: "relative w-full h-full flex items-center justify-center scale-[0.3] md:scale-75 lg:scale-90 xl:scale-100", children: /* @__PURE__ */ jsxs("div", { className: "absolute", style: { width: 1200, height: 1200 }, children: [
       /* @__PURE__ */ jsx(
         "div",
         {
@@ -193,12 +194,13 @@ var SolarSystem = () => {
         }
       ),
       PLANETS.map((planet) => /* @__PURE__ */ jsx(Planet, { body: planet, time }, planet.name))
-    ] }),
+    ] }) }),
     /* @__PURE__ */ jsxs("div", { className: "absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex items-center space-x-4 bg-gray-800/50 backdrop-blur-sm p-3 rounded-xl", children: [
       /* @__PURE__ */ jsx(
         "button",
         {
           onClick: () => setIsPaused(!isPaused),
+          "aria-label": isPaused ? "다시 움직이기" : "멈추기",
           className: "text-white p-2 rounded-full hover:bg-gray-700 transition-colors",
           children: isPaused ? /* @__PURE__ */ jsx(PlayIcon, {}) : /* @__PURE__ */ jsx(PauseIcon, {})
         }
