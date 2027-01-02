@@ -1545,6 +1545,7 @@
 
 /* 좁은 화면: 파일과 학습 폴더의 처음 자리를 오른쪽 한 줄로 */
 @media (max-width: 480px) {
+  .desktop-taskbar .clock { display: none; }
   .desktop-file-icon,
   .desktop-drop.desktop-folder-drop { width: 96px; min-height: 90px; }
   .desktop-doc-file, .desktop-note-file, .desktop-image-file, .desktop-temp-file, .desktop-folder-drop { left: auto; right: 6px; bottom: auto; }
