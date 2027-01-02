@@ -51,7 +51,6 @@
     stem-ai-studio/
     value-dilemma/
   assets/
-    desktop-wallpaper-v2.png
                     # 가상 컴퓨터 바탕화면 이미지
   docs/
     source/

@@ -1,5 +1,6 @@
 import { wireDrag } from "../core/dom.js";
 import { AREAS, getAllModules } from "../data/catalog.js";
+import { createMissions } from "./desktop-missions.js?v=20270103";
 
 const AREA_ICON_CLASS = {
   ict: "computer-mark",
@@ -26,7 +27,8 @@ const OS_APPS = [
   { id: "spreadsheet", label: "스프레드시트", icon: "sheet-icon" },
 ];
 
-export function createVirtualDesktopController({ els, onOpenModule, onSelectModule }) {
+export function createVirtualDesktopController({ els, onOpenModule, onSelectModule, onBadge }) {
+  const missions = createMissions(els.virtualDesktop, { onBadge });
   let selectedModuleId = null;
   let explorerArea = "all";
   let explorerMode = "folders";
@@ -63,6 +65,8 @@ export function createVirtualDesktopController({ els, onOpenModule, onSelectModu
       <div class="desktop-drop desktop-folder-drop" data-desktop-drop="folder">학습 폴더</div>
       <div class="desktop-drop desktop-trash-drop" data-desktop-drop="trash">휴지통</div>
 
+      <section class="mission-card" aria-live="polite"></section>
+
       ${renderExplorerWindow(modules)}
       ${renderAppWindows()}
 
@@ -85,6 +89,7 @@ export function createVirtualDesktopController({ els, onOpenModule, onSelectModu
     wireDesktopInteractions(modules);
     renderExplorerContent(modules);
     updateClock();
+    missions.render();
   }
 
   function renderAreaFolder(area) {
@@ -457,6 +462,7 @@ export function createVirtualDesktopController({ els, onOpenModule, onSelectModu
       onDrop: () => {
         doc.classList.add("file-in-folder");
         status.textContent = "연습.txt를 학습 폴더에 정리했습니다.";
+        missions.complete("move");
       },
       onMiss: () => {
         status.textContent = "연습.txt를 원하는 위치에 놓았습니다. 학습 폴더 위에 놓으면 정리됩니다.";
@@ -468,6 +474,7 @@ export function createVirtualDesktopController({ els, onOpenModule, onSelectModu
       onDrop: () => {
         temp.classList.add("hidden");
         status.textContent = "임시.tmp를 휴지통으로 보냈습니다.";
+        missions.complete("trash");
       },
       onMiss: () => {
         status.textContent = "임시.tmp를 원하는 위치에 놓았습니다. 휴지통 위에 놓으면 삭제됩니다.";
@@ -724,6 +731,7 @@ export function createVirtualDesktopController({ els, onOpenModule, onSelectModu
 
     paintCanvas.addEventListener("pointerdown", (event) => {
       paintState.drawing = true;
+      if (paintState.tool === "pen") paintState.drawn = true;
       paintCanvas.setPointerCapture?.(event.pointerId);
       const p = point(event);
       painter.beginPath();
@@ -748,6 +756,7 @@ export function createVirtualDesktopController({ els, onOpenModule, onSelectModu
     });
     clearButton.addEventListener("click", () => {
       painter.clearRect(0, 0, paintCanvas.width, paintCanvas.height);
+      paintState.drawn = false;
       status.textContent = "그림판을 비웠습니다.";
     });
     els.virtualDesktop.querySelector("[data-save-paint]").addEventListener("click", () => {
@@ -756,6 +765,7 @@ export function createVirtualDesktopController({ els, onOpenModule, onSelectModu
       preview.src = paintCanvas.toDataURL("image/png");
       paintFile.classList.remove("hidden");
       status.textContent = "그림을 그림.png로 저장했습니다.";
+      if (paintState.drawn) missions.complete("paint");
     });
   }
 
@@ -773,7 +783,9 @@ export function createVirtualDesktopController({ els, onOpenModule, onSelectModu
         } else if (key === "←") {
           expression = expression.slice(0, -1);
         } else if (key === "=") {
+          const asked = expression;
           expression = calculateExpression(expression);
+          if (asked.includes("+") && expression === "42") missions.complete("calc");
         } else {
           expression += key;
         }
@@ -796,7 +808,9 @@ export function createVirtualDesktopController({ els, onOpenModule, onSelectModu
     const saveButton = els.virtualDesktop.querySelector("[data-save-note]");
     const noteStatus = els.virtualDesktop.querySelector("[data-note-status]");
     const savedFile = els.virtualDesktop.querySelector(".desktop-saved-file");
+    const note = els.virtualDesktop.querySelector(".desktop-notepad");
     saveButton.addEventListener("click", () => {
+      if (note.value.trim() && note.value !== note.defaultValue) missions.complete("note");
       savedFile.classList.remove("hidden");
       noteStatus.textContent = "바탕화면에 내메모.txt로 저장했습니다.";
       status.textContent = "메모장을 저장했습니다.";
@@ -837,5 +851,5 @@ export function createVirtualDesktopController({ els, onOpenModule, onSelectModu
     clock.textContent = now.toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
   }
 
-  return { render };
+  return { render, completeMission: missions.complete, renderMission: missions.render };
 }

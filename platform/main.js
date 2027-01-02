@@ -3,17 +3,19 @@ import { createPlatformState } from "./core/state.js";
 import { createMissionRuntime } from "./runtime/mission-runtime.js";
 import { getPlatformElements } from "./ui/elements.js";
 import { createModuleMapController } from "./ui/module-map.js";
-import { renderBadges, renderTeacherBoard, updateStatus } from "./ui/progress-panels.js";
-import { createVirtualDesktopController } from "./ui/virtual-desktop.js?v=20261226";
+import { renderBadges, renderTeacherBoard, updateStatus } from "./ui/progress-panels.js?v=20270103";
+import { createVirtualDesktopController } from "./ui/virtual-desktop.js?v=20270103";
 import { openView } from "./ui/views.js";
 
 export function bootPlatform() {
+  if (new URLSearchParams(window.location.search).has("reset")) localStorage.removeItem("digiteracy-desktop-missions");
   resetProgressFromQuery();
 
   const state = createPlatformState();
   const els = getPlatformElements();
 
   let moduleMap;
+  let virtualDesktop;
 
   const refreshPlatformPanels = () => {
     moduleMap.renderPlatformMap();
@@ -21,6 +23,8 @@ export function bootPlatform() {
     renderBadges(els.badgeBoard, state.progress);
     renderTeacherBoard(els.teacherBoard, state.progress);
     updateStatus(els.badgeCountLabel, state.progress);
+    if (Object.values(state.progress).some((value) => value.complete)) virtualDesktop?.completeMission("module");
+    virtualDesktop?.renderMission();
   };
 
   const missionRuntime = createMissionRuntime({
@@ -35,8 +39,9 @@ export function bootPlatform() {
     onStartModule: missionRuntime.startModule,
   });
 
-  const virtualDesktop = createVirtualDesktopController({
+  virtualDesktop = createVirtualDesktopController({
     els,
+    onBadge: () => updateStatus(els.badgeCountLabel, state.progress),
     onOpenModule: missionRuntime.startModule,
     onSelectModule: (moduleId) => moduleMap.selectModule(moduleId),
   });
@@ -55,6 +60,7 @@ export function bootPlatform() {
 
   refreshPlatformPanels();
   virtualDesktop.render();
+  refreshPlatformPanels();
   openView("computer");
   els.currentPathLabel.textContent = "컴퓨터 · 바탕화면";
 }

@@ -182,9 +182,8 @@
   border-radius: 8px;
   background:
     linear-gradient(135deg, rgba(25, 59, 108, 0.38), rgba(16, 114, 111, 0.26)),
-    url("../../assets/desktop-wallpaper-v2.png"),
     url("../../assets/desktop-grid.svg");
-  background-size: auto, cover, 60px 60px;
+  background-size: auto, 60px 60px;
   background-position: center;
   box-shadow: var(--shadow);
   padding: 0;
@@ -206,8 +205,7 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(12, 27, 45, 0.12)),
-    url("../../assets/desktop-wallpaper-v2.png");
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(12, 27, 45, 0.12));
   background-size: cover;
   background-position: center;
 }
@@ -829,9 +827,8 @@
   border-color: rgba(15, 28, 48, 0.24);
   background:
     linear-gradient(135deg, rgba(9, 54, 100, 0.34), rgba(10, 106, 111, 0.24)),
-    url("../../assets/desktop-wallpaper-v2.png"),
     linear-gradient(135deg, #0f5486, #13867f);
-  background-size: auto, cover, auto;
+  
 }
 
 .desktop-focus-banner {

@@ -821,9 +821,8 @@
   background:
     radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.24), transparent 24%),
     linear-gradient(135deg, rgba(27, 107, 184, 0.64), rgba(17, 131, 127, 0.5)),
-    url("../../assets/desktop-wallpaper-v2.png"),
     linear-gradient(135deg, #1b6bb8 0%, #11837f 52%, #4f9f5d 100%);
-  background-size: auto, auto, cover, auto;
+  
   background-position: center;
 }
 

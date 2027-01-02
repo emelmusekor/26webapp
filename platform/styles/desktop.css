@@ -1,0 +1,131 @@
+/* 바탕화면: 조용한 바탕, 누를 것만 또렷하게 */
+.topbar { min-height: 56px; flex-direction: row; align-items: center; padding: 6px 16px; }
+.brand-mascot { width: 36px; height: 36px; }
+.brand-block h1 { margin: 0; font-size: 20px; }
+.top-status > div { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 6px 12px; }
+.top-status > div.status-path { display: none; }
+.top-status .status-label { font-size: 13px; }
+.top-status strong { margin: 0; }
+.computer-mark, .dock .computer-mark { background: #334155; }
+.badge-mark, .dock .badge-mark { background: #e8a413; }
+.dock .map-mark { background: #1d8a8a; }
+.dock .teacher-mark { background: #5b55b8; }
+.dock-button { font-size: 13px; }
+
+.virtual-panel.active { min-height: 0; }
+.desktop-preview,
+.virtual-panel .desktop-preview {
+  height: calc(100vh - 82px);
+  height: calc(100dvh - 82px);
+  min-height: 600px;
+  background: #1c4a73;
+}
+.desktop-wallpaper { background: #1c4a73; }
+
+/* 아이콘은 모양으로 알아보게 */
+.desktop-icon { text-shadow: none; font-size: 15px; font-weight: 800; align-content: center; }
+.desktop-file-icon, .desktop-drop { text-shadow: none; font-size: 14px; font-weight: 800; color: #fff; }
+.desktop-preview .app-icon {
+  border-radius: 0;
+  box-shadow: none;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+.desktop-preview .pc-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='3' y='6' width='42' height='29' rx='3' fill='%23e8eef7'/%3E%3Crect x='7' y='10' width='34' height='21' fill='%234aa8e0'/%3E%3Cpath d='M19 35h10l2 7H17z' fill='%23b9c6d8'/%3E%3Crect x='13' y='41' width='22' height='4' rx='2' fill='%23e8eef7'/%3E%3C/svg%3E"); }
+.desktop-preview .paint-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M23 4C12 4 3 12 3 23s9 21 20 21c5 0 5-4 4-6-1-3 1-6 5-6h6c5 0 8-4 8-9C46 12 36 4 23 4z' fill='%23f1d9a8'/%3E%3Ccircle cx='13' cy='22' r='4.5' fill='%23e4554b'/%3E%3Ccircle cx='21' cy='13' r='4.5' fill='%232b6eea'/%3E%3Ccircle cx='33' cy='14' r='4.5' fill='%232d9d64'/%3E%3Ccircle cx='15' cy='33' r='4.5' fill='%23f2b418'/%3E%3C/svg%3E"); }
+.desktop-preview .note-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='8' y='5' width='32' height='40' rx='3' fill='%23fff'/%3E%3Crect x='8' y='5' width='32' height='9' fill='%23f2b418'/%3E%3Cpath d='M14 22h20v3H14zm0 8h20v3H14zm0 8h13v3H14z' fill='%2364748b'/%3E%3C/svg%3E"); }
+.desktop-preview .calculator-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='8' y='3' width='32' height='42' rx='4' fill='%23e8eef7'/%3E%3Crect x='12' y='8' width='24' height='10' fill='%23274c68'/%3E%3Cpath d='M12 22h6v6h-6zm9 0h6v6h-6zm-9 9h6v6h-6zm9 0h6v6h-6z' fill='%23475569'/%3E%3Crect x='30' y='22' width='6' height='18' fill='%23e87a2a'/%3E%3C/svg%3E"); }
+.desktop-preview .mine-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M22 3h4v42h-4zM3 22h42v4H3zM9 12l3-3 27 27-3 3zM36 9l3 3-27 27-3-3z' fill='%23e8eef7'/%3E%3Ccircle cx='24' cy='24' r='14' fill='%23222d3d'/%3E%3Ccircle cx='19' cy='19' r='4' fill='%23fff'/%3E%3C/svg%3E"); }
+.desktop-preview .sheet-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='5' y='7' width='38' height='34' rx='3' fill='%23fff'/%3E%3Crect x='5' y='7' width='38' height='9' fill='%232d9d64'/%3E%3Cpath d='M17 16h2v25h-2zm14 0h2v25h-2zM5 24h38v2H5zm0 8h38v2H5z' fill='%232d9d64'/%3E%3C/svg%3E"); }
+.desktop-preview .folder-icon:not(.area-folder-icon) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M3 10h16l5 5h21v27H3z' fill='%23d99412'/%3E%3Cpath d='M3 19h42v23H3z' fill='%23f7c343'/%3E%3C/svg%3E"); }
+.desktop-preview .area-folder-icon,
+.desktop-preview .desktop-folder-drop::before {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M3 8h16l5 6h21v28H3z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M3 8h16l5 6h21v28H3z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.desktop-preview .area-folder-icon {
+  background: linear-gradient(180deg, transparent 0 38%, color-mix(in srgb, var(--area-color), #fff 38%) 38%) , color-mix(in srgb, var(--area-color), #fff 12%);
+}
+.desktop-preview .desktop-folder-drop::before { width: 56px; height: 52px; border-radius: 0; box-shadow: none; background: linear-gradient(180deg, #d99412 0 38%, #f7c343 38%); }
+
+/* 지금 미션에서 누를 곳 */
+.desktop-preview .mission-target { outline: 3px dashed #ffd23f; outline-offset: 1px; border-radius: 8px; animation: mission-ring 1.2s ease-in-out infinite; }
+@keyframes mission-ring { 50% { outline-color: rgba(255, 210, 63, 0.25); background-color: rgba(255, 210, 63, 0.14); } }
+@media (prefers-reduced-motion: reduce) { .desktop-preview .mission-target { animation: none; } }
+
+.mission-card {
+  position: absolute;
+  z-index: 3;
+  left: 262px;
+  right: 14px;
+  bottom: 76px;
+  min-height: 92px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: #fff;
+  color: #172033;
+  box-shadow: 0 10px 28px rgba(5, 20, 40, 0.35);
+  word-break: keep-all;
+}
+.mission-card .mission-text { flex: 1 1 240px; }
+.mission-card strong { display: block; font-size: 14px; color: #9a5b00; }
+.mission-card p { margin: 3px 0 0; font-size: 18px; font-weight: 800; line-height: 1.4; }
+.mission-card.got-badge { background: #fff4cc; }
+.mission-card.got-badge p { font-size: 16px; font-weight: 700; }
+.mission-next { min-height: 48px; padding: 0 20px; border: 0; border-radius: 8px; background: #172033; color: #fff; font-size: 16px; font-weight: 800; }
+.mission-slots { display: flex; gap: 5px; }
+.mission-slots i { width: 16px; height: 20px; background: #dbe2ec; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%); }
+.mission-slots i.now { background: #9aa8bd; }
+.mission-slots i.got { background: #e8a413; }
+
+.desktop-trash-drop { right: 22px; bottom: 180px; }
+.desktop-preview .desktop-window:not(.maximized),
+.desktop-preview .desktop-app-window:not(.maximized) { top: 20px; height: min(640px, calc(100% - 200px)); min-height: 0; }
+.desktop-preview .desktop-calculator-window:not(.maximized) { height: min(520px, calc(100% - 200px)); }
+.desktop-preview .calculator-body, .desktop-preview .mine-body, .desktop-preview .sheet-body { overflow: auto; }
+.desktop-preview .desktop-calculator-window .calculator-body { min-height: 0; gap: 8px; padding: 10px; }
+.desktop-preview .desktop-calculator-window .calculator-display { min-height: 56px; }
+.desktop-preview .desktop-calculator-window .calculator-grid { gap: 8px; }
+.desktop-preview .desktop-calculator-window .calculator-grid button { min-height: 44px; }
+
+@media (max-width: 980px) {
+  .app-shell { grid-template-rows: auto 1fr; }
+  .workspace { grid-template-rows: auto 1fr; align-content: start; }
+  .dock { padding: 4px 10px; gap: 6px; }
+  .dock-button { min-height: 48px; display: flex; flex: 1; justify-content: center; align-items: center; gap: 6px; }
+  .dock-mark { width: 18px; height: 18px; }
+  .main-workspace { padding: 8px; }
+  .desktop-preview,
+  .virtual-panel .desktop-preview { height: calc(100vh - 130px); height: calc(100dvh - 130px); min-height: 640px; }
+  .top-status { flex-wrap: nowrap; }
+}
+
+@media (max-width: 640px) {
+  .windows-desktop-grid { grid-template-columns: repeat(2, 92px); grid-auto-rows: 82px; gap: 4px; padding: 8px; width: 204px; max-height: none; }
+  .desktop-icon { min-height: 82px; padding: 4px; font-size: 14px; gap: 2px; }
+  .windows-desktop-grid .app-icon { width: 44px; height: 44px; }
+  .mission-card { left: 8px; right: 8px; bottom: 72px; padding: 10px 14px; min-height: 104px; }
+  .mission-card p { font-size: 16px; }
+  .mission-card.got-badge .mission-slots { display: none; }
+  .desktop-trash-drop { right: 6px; bottom: 190px; }
+  .desktop-preview .desktop-window:not(.maximized),
+  .desktop-preview .desktop-app-window:not(.maximized) { top: 8px; left: 8px; width: calc(100% - 16px); height: calc(100% - 200px); }
+}
+
+.desktop-preview .desktop-file-icon.file-in-folder { visibility: hidden; }
+.desktop-preview .computer-mark { background: #334155; }
+.desktop-preview .desktop-paint-toolbar button.paint-swatch { width: 44px; min-height: 40px; background: var(--swatch); border: 3px solid #fff; box-shadow: 0 0 0 1px #b8c4d6; }
+.desktop-preview .desktop-paint-toolbar button.paint-swatch.active { box-shadow: 0 0 0 3px #172033; }
+@media (max-width: 480px) {
+  .desktop-preview .desktop-image-file { left: 100px; right: auto; top: 352px; }
+}
+@media (min-width: 641px) and (max-height: 760px) {
+  .windows-desktop-grid { grid-auto-rows: 90px; gap: 6px; max-height: none; }
+  .desktop-icon { min-height: 90px; }
+  .windows-desktop-grid .app-icon { width: 46px; height: 46px; }
+}
