@@ -74,7 +74,6 @@
     styles/                   # 셸, 플랫폼, 미션, 모듈별 CSS
   external/
     ait-node/                 # AIT 노드 기반 실습
-    interactive-challenge/    # 첨부된 Interactive Challenge
     stem-ai-studio/           # 가져온 AI Studio STEM 활동 래퍼
     value-dilemma/            # 가져온 AI 성향 딜레마 랩
     legacy-sources/           # 배포 제외 원본 보관 자료

@@ -49,7 +49,6 @@
   external/
     ait-node/
     ai-paradigm-game/
-    interactive-challenge/
     stem-ai-studio/
     value-dilemma/
     legacy-sources/
@@ -104,7 +103,7 @@ flowchart TD
 | AI 패러다임 게임 | `external/ai-paradigm-game/index.html` | AIT 모듈에서 연결 |
 | 노드 기반 AI 흐름 실습 | `external/ait-node/index.html` | AIT 모듈에서 연결 |
 | 우주 탐사대 | `external/stem-ai-studio/apps/space-explorer.html` | AIT 모듈에서 연결 |
-| Interactive Challenge | `external/interactive-challenge/index.html` | CT 모듈에서 연결 |
+| Interactive Challenge | `https://emelmusekor.github.io/Interative_Challenge/` | CT 모듈에서 연결 |
 | AI Studio STEM 실험실 | `external/stem-ai-studio/index.html` | STEM 모듈에서 연결 |
 | AI 성향 딜레마 랩 | `external/value-dilemma/ai-kids-judge.html` | VALUE 모듈에서 연결 |
 | AI 가치 실습 링크 | `https://gemini.google.com/share/37d553e44c14` | VALUE 모듈에서 새 창 연결 |
